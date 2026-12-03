@@ -193,6 +193,11 @@
           ang = lerp(180 + 8 * Math.sin(t / 220), 250, rise);
           s = lerp(0.7, 1, appear) * 0.82;
           fish.style.opacity = String(appear);
+        } else if (t >= 1820 && run.last) {
+          // 3. The camera stops; the fish keeps falling until it leaves the screen.
+          const dt = t - 1820, L0 = run.last;
+          cam = L0.cam; fx = L0.x; ang = L0.ang; s = L0.s;
+          fy = L0.y + 1.2 * dt + 0.004 * dt * dt;
         } else {
           const u = seg(t, 860, 1820);
           fx = jumpX(u);
@@ -206,6 +211,7 @@
         }
         placeFish(fish, FW, fx, fy, ang, s);
         run.fish = { x: fx, y: fy, ang, s };
+        if (t < 1820 && t >= 860) run.last = { x: fx, y: fy, ang, s, cam };
 
         // 3. Camera: the cover slides up and away while the frame warms to Design's rose.
         const pan = `translateY(${(-cam).toFixed(1)}px)`;
@@ -213,7 +219,7 @@
         world.style.transform = pan;
         body.style.setProperty('--frame', mixRGB(from, DESIGN_FRAME, clamp01(cam / H)));
 
-        if (t >= 1820) finish();
+        if (t >= 1820 && (!run.last || fy > innerHeight + FW)) finish();
         else run.raf = requestAnimationFrame(tick);
       };
       run.raf = requestAnimationFrame(tick);
