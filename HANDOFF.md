@@ -1,8 +1,50 @@
-# Current direction: October 19, 2026
+# Current direction: December 2, 2026
 
-The site now uses a white background, black/gray text, local Roobert headings, and Inter body type. Read README.md and current code first. The historical notes below describe earlier versions and their styling constraints are superseded by the user’s minimalist redesign request.
+The homepage reads like a printed book's table of contents, modelled on a reference the user supplied. It sits on warm light-grey paper (#e6e2da) in near-black ink (#1d1b18). At the top is "MARCO OPERTTI" in letterspaced caps with an italic "Contents" under it, and no subtitle. Each entry is an uppercase label on the left, then a dotted leader built from real periods, then a Roman numeral on the right (I–V). The first entry (About, with the Uruguay flag) hangs slightly further left and right than the rest, as in the reference. Everything, on every page, is set in one family, EB Garamond (Google Fonts); there is no second display or sans face. Colour stays minimal: ink, a softer grey (#5e5a53) for secondary text, and nothing louder. Chapter pages share the same book language: a running head ("← Contents" / "Marco Opertti"), a centered letterspaced "CHAPTER TWO" over the title, a short rule, the body, a ruled "← I. About · Contents · III. Software →" footer, and an italic lowercase folio (i, ii, …). Sections: about/, experience/, software/, free-time/. Design links to the existing design/ portfolio, which keeps its own light styling and still loads ../style.css; its base rules are untouched. América Invertida sits small and faint in the bottom-right corner (multiply blend, no caption). The hobby dialog on Free time now takes the thumbnail's resolved URL, so it works from the subfolder. Rejected directions: the navy IM Fell "pirate" look; the near-black Instrument Serif/Sans look with per-chapter colours; centered TOC rows with dots on both sides. The 10 explorations that led here are in .claude/explorations/ (git-ignored), with a contact sheet at index.html / contact-sheet.png. The old light-leak CSS/JS is kept but inactive. Read README.md and the current code first.
 
-All main content stays visible: no accordion or terminal. Projects includes Smooth, Monk, and Penn GeoGuessr. Header links include Portfolio and the local assets/Marco_Resume.pdf. The AI Data Center Startup Design Engineer experience uses the October 2026 role from the supplied resume, with the public company label requested by the user. Keep the portrait and its clickable asterisk animation with a diagonal sweep of tiny binary digits, and keep hobby photo dialogs. Portfolio has the same restrained styling with existing media preserved and no asterisk.
+Update (same day): the warm grey paper was replaced by a Rauno Freiberg-style layout, with a white sheet framed by light grey (#e4e4e1; body.book::before is the sheet and ::after is the rounded mask). A single orange circle (`.sun`, #ff5a1f, mix-blend-mode multiply) sits over the contents on the cover and behind the chapter title on chapter pages. The Uruguay flag was removed everywhere at the user's request. The user then picked Newsreader (Google Fonts, opsz axis) from the gitignored specimen page `explorations/fonts.html`. It replaces EB Garamond everywhere, with the body at 17px.
+
+Update 2 (same day). Chapter pages no longer show a "Chapter One"-style label. Hobby photos zoom only slightly on hover (1.08). Smooth reads "500+ downloads". Fonts:
+- Name: Gambarino, from Fontshare (api.fontshare.com, ITF Free Font License), with Instrument Serif as the fallback. Syne was tried and rejected.
+- Chapter titles: Geist.
+- Body and contents labels: Newsreader.
+- Bottom links (cover links, chapter nav, design index): Geist Mono.
+
+Layout and color:
+- The orange circle appears only on the cover. Chapter pages are plain white sheet, black and grey text.
+- About is the exception: light blue accents (body.page-about: kicker, rule, ring bullets, a pale-blue photo backing), with the text left and the photo right.
+- About sits in line with the other contents entries, no longer hanging left.
+
+Pages:
+- Free time lists Activities first, then Hobbies. Hobby photos scale up on hover, on hover-capable devices only.
+- América Invertida appears only on the Free time page.
+- design/index.html now uses the book chapter format (Chapter Four, runhead, chapter nav). design.css was adjusted to match.
+
+Update 3 (same day). Chapter pages:
+- Every chapter page uses the cover's font scheme: Gambarino titles (with a soft fade-and-rise animation on load, plus the rule under the title drawing in), Newsreader body, and Geist Mono for the "← Contents" link.
+- There's no "Marco Opertti" running head and no bottom prev/next nav or folio; "← Contents" at the top is the way back.
+- Each chapter's only colour is a faint tint in the frame around the white sheet, set as --frame on the body class: page-about pale blue, page-experience sage, page-software lavender, page-design pink, page-free-time butter. Text and bullets stay black and grey.
+
+About:
+- Short black dash bullets.
+- The photo has a white backing with a 1px black outline.
+- Education text is left-aligned.
+
+Update 4 (same day). Free time:
+- Activities use "Label: detail" with colons.
+- "Captain of the Dolphinos" opens the team photo (`assets/hobbies/dolphinos.jpg`) in the hobby dialog.
+- The gallery is hidden behind a bold "Hobbies" item. Next to it is a tapping pixel-art hand (inline SVG, `.reveal` / `.clicker`), and clicking it reveals `#hobby-gallery`.
+- The dialog's fallback image path is `../assets/hobbies/`.
+
+Software: Smooth has its Website link again (smooth-for-students.netlify.app).
+
+Update 5 (same day). Free time kick (`kick.js`, loaded only on the cover and on free-time/):
+- Clicking FREE TIME on the cover plays a ~1.8 s animation. The orange circle drops to the floor and shrinks to ball size. A line-drawn SVG stick figure (black strokes, drawn each frame from simple joint angles) runs in, kicks it and raises its arms. The sheet then pans left after the ball while the frame warms to the Free time butter tint.
+- At the top of the ball's arc the page swaps. The ball's position is passed in `sessionStorage` ('kick'). On free-time/, an inline head script adds `html.kick-arrive` so the page starts off to the right. kick.js slides it in while the ball falls, bounces twice and comes to rest small in the bottom-right corner of the sheet (`.kick-ball--rest`). It is only there after a kick. Below 1000px wide it fades out while an activity sketch is showing, so the two don't overlap.
+- Both pages opt into `@view-transition { navigation: auto; }` so the swap crossfades. `pageswap` skips the transition for every other navigation, so other links and the back button stay plain.
+- Esc or any click skips the animation and goes straight to the page. The other links, modifier-clicks and `prefers-reduced-motion` go straight there as well. Keyboard Enter plays the animation. Coming back from bfcache resets the cover.
+- The kick CSS lives in `kick.css`, loaded after style.css on both pages. An older copy of the `.kick-*` block is still at the end of style.css; kick.css overrides it, and the old block can be deleted.
+- Smoothing pass: the pan and slide-in use a sine ease-in-out. Everything comes to a stop at the top of the ball's arc, so the page swap happens at rest. The swap is instant (`::view-transition-old/new(root) { animation: none }`), which avoids a crossfade that would show two balls. The arrival clock starts on the first painted frame. The bounces are gentler.
 
 ---
 

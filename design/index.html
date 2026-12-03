@@ -16,10 +16,15 @@
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%8C%98</text></svg>" />
 
-  <link rel="stylesheet" href="../style.css?v=4" />
-  <link rel="stylesheet" href="design.css?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Instrument+Serif:ital@0;1&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=33" />
+  <link rel="stylesheet" href="design.css?v=6" />
+  <link rel="stylesheet" href="../fish.css?v=5" />
 </head>
-<body>
+<body class="book page-design">
   <a class="skip-link" href="#lhf-monk">Skip to work</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -33,11 +38,11 @@
     </symbol>
   </svg>
 
-  <main>
-    <!-- ============ HEADER ============ -->
-    <header class="d-head">
-      <a class="d-back" href="../"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg> marcoopertti.com</a>
-      <h1 class="hero__name">Design Portfolio</h1>
+  <header class="runhead"><a href="../">← Contents</a></header>
+  <main class="chapter">
+    <header>
+      <h1 class="chapter__title">Design</h1>
+      <span class="rule" aria-hidden="true"></span>
       <ol class="d-index" aria-label="Contents">
         <li><a href="#lhf-monk">LHF &amp; Monk Apps</a></li>
         <li><a href="#lightfeather">LightFeather</a></li>
@@ -188,10 +193,7 @@
       </div>
     </article>
 
-    <footer class="d-foot">
-      <a href="../">&larr; back to marcoopertti.com</a>
-      <a href="mailto:marcoopertti@gmail.com">marcoopertti@gmail.com</a>
-    </footer>
   </main>
+  <script src="../fish.js?v=6" defer></script>
 </body>
 </html>

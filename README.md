@@ -5,8 +5,8 @@ Personal website and design portfolio. Plain HTML, CSS, and JavaScript; no build
 ## Files
 
 - `index.html`: bio, Smooth, experience, education, activities, and hobbies.
-- `style.css`: shared white-background typography and layout. Local Roobert headings and Inter body type.
-- `script.js`: portrait animation and accessible hobby photo dialogs.
+- `style.css`: shared typography and layout, plus the homepage’s white-to-black light-leak background. Local Roobert headings and Inter body type.
+- `script.js`: portrait animation, accessible hobby photo dialogs, and scroll/pointer light-leak motion.
 - `design/`: design portfolio, with its original project media.
 - `assets/Marco_Resume.pdf`: current resume served by the header link.
 - `assets/fonts/`: locally served fonts.

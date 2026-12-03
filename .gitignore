@@ -13,3 +13,6 @@
 
 # Raw hobby photos (root folder only); web-ready copies live in assets/hobbies/
 /hobbies/
+
+# Design explorations, not part of the site
+/explorations/

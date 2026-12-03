@@ -1,0 +1,8 @@
+/* Cover: the little ball button under the personal links (bike.js). */
+.bike-btn { display: block; margin: 26px auto 0; padding: 12px; border: 0; background: none; color: var(--secondary); line-height: 0; cursor: pointer; border-radius: 50%; transition: color .2s, opacity .3s, visibility 0s; }
+.bike-btn svg { width: 15px; height: 15px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.bike-btn svg .bike-btn__patch { fill: currentColor; }
+.bike-btn:hover, .bike-btn:focus-visible { color: var(--text); }
+.bike-btn:hover svg, .bike-btn:focus-visible svg { transform: translateY(-3px) rotate(-40deg); }
+.bike-btn:disabled { opacity: 0; visibility: hidden; cursor: default; transition: opacity .3s, visibility 0s .3s; }
+.bike-burst { position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.5px; stroke-linecap: round; }

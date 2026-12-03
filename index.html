@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
   <title>Marco Opertti</title>
   <meta name="description" content="Marco Opertti studies computer science at Penn and builds useful software." />
   <meta name="author" content="Marco Opertti" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#e6e2da" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -24,103 +24,45 @@
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%8C%98</text></svg>" />
 
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=33" />
+  <link rel="stylesheet" href="fish.css?v=5" />
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="kick.css?v=2" />
+  <link rel="stylesheet" href="bike.css?v=1" />
 </head>
-<body>
-  <a class="skip-link" href="#about">Skip to content</a>
-  <main>
-    <header class="hero" id="hero">
-      <div class="hero__intro">
-        <h1>Marco Opertti<button class="asterisk" type="button" aria-label="Animate my portrait" aria-controls="portrait">*</button></h1>
-        <nav class="links" aria-label="Personal links">
-          <a href="https://github.com/Marcomercader" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/marco-opertti" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="mailto:marcoopertti@gmail.com">Contact</a>
-          <a href="assets/Marco_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-          <a href="design/">Design Portfolio</a>
-        </nav>
-      </div>
-      <div class="portrait" id="portrait">
-        <img src="assets/marco-headshot.png" alt="Marco Opertti" width="1122" height="1402" />
-        <canvas class="portrait__wave" aria-hidden="true" hidden></canvas>
-      </div>
-    </header>
-
-    <section id="about">
-      <h2>Who am I?</h2>
-      <ul class="bio">
-        <li>Computer Science at Penn. From Uruguay and Washington, D.C.</li>
-        <li>Interested in design and useful software. Currently working on <a href="#smooth">Smooth</a>.</li>
-        <li>Passionate about making an impact in the startup space.</li>
-      </ul>
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-      <article class="project" id="smooth">
-        <h3>Smooth</h3>
-        <p>An academic assistant that brings assignments, deadlines, and course context together. Built for iOS and macOS. 50+ active users, 100 downloads.</p>
-        <p class="links"><a href="https://apps.apple.com/us/app/smooth-for-students/id6783911002" target="_blank" rel="noopener">App Store</a><a href="https://github.com/OlisaNW247/penn-dashboard" target="_blank" rel="noopener">GitHub</a></p>
-      </article>
-      <article class="project" id="project-monk">
-        <h3>Monk</h3>
-        <p>A habit and goal tracker with an AI guide that keeps context across check-ins.</p>
-        <p class="links"><a href="https://monkapp.vercel.app/onboarding" target="_blank" rel="noopener">Try Monk</a></p>
-      </article>
-      <article class="project" id="project-geoguessr">
-        <h3>Penn GeoGuessr</h3>
-        <p>A campus guessing game with 50+ Penn locations, distance scoring, and saved high scores. Built in Java, by hand, without AI.</p>
-        <p class="links"><a href="https://github.com/Marcomercader/PennGeoguessr" target="_blank" rel="noopener">GitHub</a></p>
-      </article>
-    </section>
-
-    <section id="experience">
-      <h2>Experience</h2>
-      <ul class="entries">
-        <li><span class="date">Oct 2026</span><div><strong>AI Data Center Startup</strong> · Design Engineer<p>Built AI tools for land research and data center site planning.</p></div></li>
-        <li><span class="date">2026</span><div><strong>LightFeather</strong> · Software Engineer Intern<p>Rebuilt the company website and automated candidate grading.</p></div></li>
-        <li><span class="date">2025</span><div><strong>TakeOff Media</strong> · Software Engineer Intern<p>Built semantic search across 1,000+ educational videos.</p></div></li>
-        <li><span class="date">2024</span><div><strong>North-West Soccer Camp</strong> · Founder<p>Ran six training programs for 50+ young players.</p></div></li>
-        <li><span class="date">2023</span><div><strong>MIDES</strong> · Data Analyst Intern<p>Studied water pricing during Uruguay’s national drought.</p></div></li>
-      </ul>
-    </section>
-
-    <section id="coursework">
-      <h2>Education</h2>
-      <p><strong>Computer Science B.Sc.</strong> · Penn, 2028</p>
-      <p>Minors in Design and Engineering Entrepreneurship.</p>
-      <p class="secondary">Data Structures, Algorithms, Computer Systems, Discrete Mathematics, Linear Algebra, Probability, and CAD.</p>
-      <p class="secondary">I started in Mathematical Economics, then switched to computer science because I wanted to build.</p>
-    </section>
-
-    <section id="activities">
-      <h2>Activities</h2>
-      <ul class="plain-list">
-        <li><strong>Latino cultural festival.</strong> Co-organizer; 2,000+ attendees, $10,000+ raised.</li>
-        <li><strong>Penn club soccer.</strong> Captain of the Dolphinos.</li>
-        <li><strong>Wharton Latino.</strong> Events and mentorship.</li>
-        <li><strong>Curious Cardinals.</strong> Tutoring and passion projects.</li>
-        <li><strong>Penn Ski Club.</strong> Snowboard slalom and freestyle.</li>
-      </ul>
-    </section>
-
-    <section id="hobbies">
-      <h2>Hobbies</h2>
-      <div class="links">
-        <button class="text-link" type="button" data-hobby="sports" aria-haspopup="dialog">Sports</button>
-        <button class="text-link" type="button" data-hobby="cooking" aria-haspopup="dialog">Cooking</button>
-        <button class="text-link" type="button" data-hobby="traveling" aria-haspopup="dialog">Traveling</button>
-        <button class="text-link" type="button" data-hobby="altinha" aria-haspopup="dialog">Altinha</button>
-        <button class="text-link" type="button" data-hobby="mate-circles" aria-haspopup="dialog">Maté circles</button>
-      </div>
-    </section>
+<body class="book">
+  <div class="sun" aria-hidden="true"></div>
+  <main class="cover">
+    <h1 class="cover__title">Marco Opertti</h1>
+    <p class="cover__contents">Contents</p>
+    <nav class="toc" aria-label="Contents">
+      <a href="about/"><span class="toc__label">About</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num">I</span></a>
+      <a href="experience/"><span class="toc__label">Experience</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num">II</span></a>
+      <a href="software/"><span class="toc__label">Software</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num">III</span></a>
+      <a href="design/"><span class="toc__label">Design</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num">IV</span></a>
+      <a href="free-time/"><span class="toc__label">Free time</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num">V</span></a>
+    </nav>
+    <nav class="links cover__links" aria-label="Personal links">
+      <a href="https://github.com/Marcomercader" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/marco-opertti" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:marcoopertti@gmail.com">Contact</a>
+      <a href="assets/Marco_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+    <button class="bike-btn" type="button" aria-label="Bicycle kick" title="Bicycle kick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="bike-btn__patch" d="M12 8l3.8 2.76-1.45 4.48h-4.7L8.2 10.76z"/><path d="M12 8V2M15.8 10.76l5.71-1.85M14.35 15.24l3.53 4.85M9.65 15.24l-3.53 4.85M8.2 10.76L2.49 8.91"/></svg></button>
   </main>
-
-  <dialog id="hobby-modal" aria-labelledby="hobby-title">
-    <div class="dialog-heading"><h2 id="hobby-title">Hobbies</h2><button class="text-link" type="button" id="close-hobby">Close</button></div>
-    <img id="hobby-photo" alt="" />
-    <p id="hobby-fallback" hidden>Photos coming soon.</p>
-  </dialog>
-  <script src="script.js?v=6" defer></script>
+  <script>
+    // Old one-page links like /#projects now live on their own pages.
+    (function () {
+      var to = { about: 'about/', coursework: 'about/', experience: 'experience/', projects: 'software/', software: 'software/', smooth: 'software/#smooth', design: 'design/', activities: 'free-time/', hobbies: 'free-time/', 'free-time': 'free-time/' }[location.hash.slice(1)];
+      if (to) location.replace(to);
+    })();
+  </script>
+  <script src="kick.js?v=5" defer></script>
+  <script src="bike.js?v=1" defer></script>
+  <script src="fish.js?v=6" defer></script>
 </body>
 </html>

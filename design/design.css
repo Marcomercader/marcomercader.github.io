@@ -1,17 +1,18 @@
-.d-head { margin-bottom: 40px; }
-.d-back { display: inline-block; margin-bottom: 24px; }
-.d-index { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 22px 0 0; padding: 0; font-size: 13px; }
-.work { margin-top: 44px; scroll-margin-top: 24px; }
+.d-index { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: -8px 0 8px; padding: 0; font: 400 12px/1.6 "Geist Mono", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; }
+.d-index a { text-decoration: none; color: var(--secondary); }
+.d-index a:hover { color: var(--text); text-decoration: underline; }
+.work { margin-top: 56px; scroll-margin-top: 48px; }
+.work__title { font-size: 15px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
 .work__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 8px; }
 .work__title { margin: 0; }
-.work__kind, .frame figcaption { color: var(--secondary); font-size: 12px; }
+.work__kind, .frame figcaption { color: var(--secondary); font-size: 14px; font-style: italic; }
 .work__desc { margin-bottom: 18px; }
 .work__media { display: flex; flex-direction: column; gap: 16px; }
 .work__media--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.work__links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 13px; }
+.work__links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font: 400 12px/1.4 "Geist Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .04em; }
 .pill { margin-left: 6px; }
 .frame { margin: 0; min-width: 0; }
-.frame img, .frame video { display: block; width: 100%; height: auto; background: #fff; }
+.frame img, .frame video { display: block; width: 100%; height: auto; background: #fff; border-radius: 3px; }
 .frame figcaption { margin-top: 6px; }
 .frame--narrow { max-width: 320px; margin: 0 auto; }
 .work__media--pair .frame img { aspect-ratio: 2 / 3; object-fit: contain; }
