@@ -18,3 +18,7 @@
 /* Like the sun it may hang past the sheet's edge; don't let that scroll the page sideways. */
 html:has(.pond), .page-design { overflow-x: clip; }
 @media (max-width: 520px) { .pond { top: 64px; right: -40px; width: 170px; } }
+
+/* Design: the falling fish passes under the page's content. */
+.fish-stage--under { z-index: 0; }
+.page-design .runhead, .page-design .chapter { position: relative; z-index: 1; }

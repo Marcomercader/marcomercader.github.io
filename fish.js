@@ -193,11 +193,6 @@
           ang = lerp(180 + 8 * Math.sin(t / 220), 250, rise);
           s = lerp(0.7, 1, appear) * 0.82;
           fish.style.opacity = String(appear);
-        } else if (t >= 1820 && run.last) {
-          // 3. The camera stops; the fish keeps falling until it leaves the screen.
-          const dt = t - 1820, L0 = run.last;
-          cam = L0.cam; fx = L0.x; ang = L0.ang; s = L0.s;
-          fy = L0.y + 1.2 * dt + 0.004 * dt * dt;
         } else {
           const u = seg(t, 860, 1820);
           fx = jumpX(u);
@@ -211,7 +206,6 @@
         }
         placeFish(fish, FW, fx, fy, ang, s);
         run.fish = { x: fx, y: fy, ang, s };
-        if (t < 1820 && t >= 860) run.last = { x: fx, y: fy, ang, s, cam };
 
         // 3. Camera: the cover slides up and away while the frame warms to Design's rose.
         const pan = `translateY(${(-cam).toFixed(1)}px)`;
@@ -219,7 +213,7 @@
         world.style.transform = pan;
         body.style.setProperty('--frame', mixRGB(from, DESIGN_FRAME, clamp01(cam / H)));
 
-        if (t >= 1820 && (!run.last || fy > innerHeight + FW)) finish();
+        if (t >= 1820) finish();
         else run.raf = requestAnimationFrame(tick);
       };
       run.raf = requestAnimationFrame(tick);
@@ -235,79 +229,31 @@
     return;
   }
 
-  /* ---------- Design: the page rises, the fish drops into its bowl ---------- */
+  /* ---------- Design: the page is already here; the fish keeps falling under it ---------- */
   if (!document.body.classList.contains('page-design')) return;
-  const root = document.documentElement;
-  const pond = document.querySelector('.pond');
   let state = null;
   try { state = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (e) {}
-  const arriving = root.classList.contains('fish-arrive');
-  if (!pond || !arriving || !state || Date.now() - state.at > 15000 || reduced.matches) {
-    root.classList.remove('fish-arrive');
-    return;
-  }
+  if (!state || Date.now() - state.at > 15000 || reduced.matches) return;
 
   const W = innerWidth, H = innerHeight;
-  const movers = [...document.querySelectorAll('.runhead, .chapter, .pond')];
-  const RISE = H * 0.6;                                     // the page starts this far below
-  const slideAt = t => RISE * (1 - outCubic(seg(t, 0, 820)));
-  for (const m of movers) m.style.transform = `translateY(${RISE}px)`;
-  root.classList.remove('fish-arrive');
-  pond.style.transform = 'none';
-  const pr = pond.getBoundingClientRect();
-  pond.style.transform = `translateY(${RISE}px)`;
-  const k = pr.width / 100;
-  // Target: just under the water line, inside the bowl.
-  const T = [pr.left + pr.width / 2 + 2 * k, pr.top + pr.height / 2 + (LEVEL + 14) * k];
-  const FW = state.w || 110;
+  const FW = state.w || 110, s0 = state.s || 1;
   const stage = document.createElement('div');
-  stage.className = 'fish-stage';
+  stage.className = 'fish-stage fish-stage--under';
   stage.setAttribute('aria-hidden', 'true');
   const fish = sprite(FW);
   stage.appendChild(fish);
   document.body.appendChild(stage);
 
-  // Fish path in page coordinates (screen = page + slide), a cubic that keeps heading down.
-  const S0 = [state.x * W, state.y * H - RISE];
-  const drop = Math.max(T[1] - S0[1], H * 0.2);
-  const C1 = [S0[0], S0[1] + drop * 0.35];
-  const C2 = [T[0], T[1] - drop * 0.4];
-  const cubic = (i, u) => {
-    const v = 1 - u;
-    return v * v * v * S0[i] + 3 * v * v * u * C1[i] + 3 * v * u * u * C2[i] + u * u * u * T[i];
-  };
-  const dcubic = (i, u) => {
-    const v = 1 - u;
-    return 3 * v * v * (C1[i] - S0[i]) + 6 * v * u * (C2[i] - C1[i]) + 3 * u * u * (T[i] - C2[i]);
-  };
-  const s0 = state.s || 1, sEnd = Math.min(1, (pr.width * 0.32) / FW);
-  const FALL = 760, SINK = 420;
-
+  const x0 = state.x * W, y0 = state.y * H, a0 = state.ang ?? 90;
   const t0 = performance.now();
-  let landed = false;
   const tick = now => {
     const t = now - t0;
-    const slide = slideAt(t);
-    for (const m of movers) m.style.transform = `translateY(${slide.toFixed(1)}px)`;
-
-    if (t < FALL) {
-      const u = lerp(seg(t, 0, FALL), outQuad(seg(t, 0, FALL)), 0.35);
-      placeFish(fish, FW, cubic(0, u), cubic(1, u) + slide, Math.atan2(dcubic(1, u), dcubic(0, u)) * 180 / Math.PI, lerp(s0, sEnd, inOut(u)));
-    } else {
-      // In the water: drift down a little, level off and fade out.
-      if (!landed) {
-        landed = true;
-        ring(pond, pr.width / 2 + 2 * k, pr.height / 2 + LEVEL * k, pr.width * 0.62, 0, 650, 0.6, 0.28);
-        ring(pond, pr.width / 2 + 2 * k, pr.height / 2 + LEVEL * k, pr.width * 0.84, 110, 760, 0.35, 0.28);
-      }
-      const v = seg(t, FALL, FALL + SINK);
-      placeFish(fish, FW, T[0] - 6 * k * outQuad(v), T[1] + 12 * k * outQuad(v) + slide, lerp(90, 160, outQuad(v)), sEnd * lerp(1, 0.9, v));
-      fish.style.opacity = String(1 - inQuad(v));
-    }
-
-    if (t < Math.max(FALL + SINK, 820)) { requestAnimationFrame(tick); return; }
-    for (const m of movers) m.style.transform = '';
-    stage.remove();
+    const y = y0 + 0.38 * t + 0.00045 * t * t;       // keeps accelerating, down past the work
+    const x = lerp(x0, W * 0.5, outQuad(seg(t, 0, 900)));
+    const ang = lerp(a0, 92, outQuad(seg(t, 0, 350)));
+    placeFish(fish, FW, x, y, ang, s0);
+    if (y - FW > H) { stage.remove(); return; }
+    requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 })();
