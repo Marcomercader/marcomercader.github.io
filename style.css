@@ -37,8 +37,8 @@ body:has(dialog[open]) { overflow: hidden; }
    One family (Newsreader) for everything, black ink on warm grey paper. */
 .book { --frame: #e4e4e1; --bg: #fff; --text: #1a1a1a; --secondary: #6b6b6b; --border: #1a1a1a1f; --ink: #1a1a1a; --sun: #ff5a1f; --gap: 16px; position: relative; min-height: 100vh; background: var(--frame); color: var(--text); font: 17px/1.6 Newsreader, Georgia, serif; font-variant-numeric: oldstyle-nums; }
 /* A white sheet framed by grey: the sheet sits behind everything, and a grey mask with rounded inner corners hides content that scrolls past the frame. */
-.book::before { content: ""; position: fixed; inset: var(--gap); z-index: -1; background: var(--bg); border-radius: 10px; }
-.book::after { content: ""; position: fixed; inset: var(--gap); z-index: 30; border-radius: 10px; box-shadow: 0 0 0 calc(var(--gap) + 4px) var(--frame); pointer-events: none; }
+.book::before { content: ""; position: fixed; inset: var(--gap); z-index: -1; background: var(--bg); border-radius: 24px; }
+.book::after { content: ""; position: fixed; inset: var(--gap); z-index: 30; border-radius: 24px; box-shadow: 0 0 0 calc(var(--gap) + 4px) var(--frame); pointer-events: none; }
 .book main, .book .runhead { position: relative; z-index: 2; }
 /* One orange circle, laid over the sheet with multiply so the type stays readable through it. */
 .sun { position: fixed; z-index: 3; top: 18vh; right: max(calc(var(--gap) + 6vw), calc(50% - 470px)); width: clamp(180px, 30vw, 380px); aspect-ratio: 1; border-radius: 50%; background: var(--sun); mix-blend-mode: multiply; pointer-events: none; }
@@ -196,7 +196,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .project__thumb { width: 44px; height: 44px; border-radius: 10px; }
   .painting { width: 40px; right: calc(var(--gap) + 12px); bottom: calc(var(--gap) + 12px); }
   .book { --gap: 8px; }
-  .book::before, .book::after { border-radius: 8px; }
+  .book::before, .book::after { border-radius: 16px; }
   .sun { top: 64px; right: -40px; width: 170px; }
   }
 html { scroll-behavior: smooth; }
