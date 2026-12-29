@@ -19,6 +19,5 @@
 html:has(.pond), .page-design { overflow-x: clip; }
 @media (max-width: 520px) { .pond { top: 64px; right: -40px; width: 170px; } }
 
-/* Design: the falling fish passes under the page's content. */
-.fish-stage--under { z-index: 0; }
-.page-design .runhead, .page-design .chapter { position: relative; z-index: 1; }
+/* Design: the falling fish passes over all of the page's content, inside the sheet's frame (z-index 30). */
+.fish-stage--over { z-index: 20; }

@@ -22,6 +22,13 @@
   const inOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const mixRGB = (a, b, t) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t)))})`;
   const norm = a => ((a + 540) % 360) - 180;
+  // Once the fish is falling free it keeps one gravity, on the cover and on into Design, so the
+  // page swap never shows as a pause. Speeds are px/ms; sideways drift dies away.
+  const DRIFT = 400;
+  const fall = (f, t) => {
+    const e = Math.exp(-t / DRIFT);
+    return { ...f, x: f.x + f.vx * DRIFT * (1 - e), y: f.y + f.vy * t + f.g * t * t / 2, vx: f.vx * e, vy: f.vy + f.g * t };
+  };
   const gapPx = () => parseFloat(getComputedStyle(document.body).getPropertyValue('--gap')) || 16;
 
   const sprite = w => {
@@ -91,11 +98,15 @@
       body.style.removeProperty('--frame');
     };
 
-    const finish = () => {
-      if (!run) return;
+    const save = () => {
       const f = run.fish;
-      try { sessionStorage.setItem(KEY, JSON.stringify({ x: f.x / innerWidth, y: f.y / innerHeight, ang: f.ang, s: f.s, w: run.FW, at: Date.now() })); } catch (e) {}
-      cancelAnimationFrame(run.raf);
+      try { sessionStorage.setItem(KEY, JSON.stringify({ ...f, x: f.x / innerWidth, y: f.y / innerHeight, w: run.FW, at: Date.now() })); } catch (e) {}
+    };
+
+    const finish = landed => {
+      if (!run) return;
+      save();
+      if (!landed) cancelAnimationFrame(run.raf);
       run.off();
       location.href = link.href;
     };
@@ -140,35 +151,47 @@
         if (e.type === 'keydown' && e.key !== 'Escape') return;
         e.preventDefault();
         e.stopPropagation();
-        finish();
+        finish(false);
       };
       addEventListener('keydown', skip);
       addEventListener('click', skip, true);
       const off = () => { removeEventListener('keydown', skip); removeEventListener('click', skip, true); };
 
       // Jump, in page ("world") coordinates: up out of the bowl, then a long fall into the
-      // page below. The camera follows the fish once it drops past L.
+      // page below. From the top of the jump the camera falls faster than the fish, so the
+      // cover is gone by the end while the fish itself is still speeding up on screen.
       const px = (u, v) => [cx + u * k, cy + v * k];
       const home = px(6, 14);
       const P0 = px(-4, LEVEL + 3);
-      const L = H * 0.42, soft = H * 0.16;
+      const Y1 = H * 0.38;                                 // where on screen the pages swap
       const narrow = W <= 520;
-      // Fall just left of the bowl: the Design page's bowl sits in the same spot, so the
-      // fish can keep falling nearly straight into it.
-      const E = [Math.max(W * (narrow ? 0.3 : 0.25), cx - S * (narrow ? 0.75 : 0.6)), H + L + soft / 2];
+      // Fall just left of the bowl.
+      const E = [Math.max(W * (narrow ? 0.3 : 0.25), cx - S * (narrow ? 0.75 : 0.6)), H + Y1];
       const h = Math.max(H * 0.06, Math.min(H * 0.2, P0[1] - Math.max(gapPx() + FW * 0.4, H * 0.05)));
       const D = E[1] - P0[1];
       const A = 2 * h + 2 * Math.sqrt(h * h + h * D), Bq = D + A;   // y(u) = P0y - A u + Bq u^2
       const jumpY = u => P0[1] - A * u + Bq * u * u;
       const jumpX = u => lerp(P0[0], E[0], outQuad(u) * 0.35 + u * 0.65);
-      const camOf = y => { const d = y - L; return d <= 0 ? 0 : d < soft ? d * d / (2 * soft) : d - soft / 2; };
+      const JUMP = 960, top = A / (2 * Bq), topY = jumpY(top), downMs = (1 - top) * JUMP;
+      const g = 2 * (Y1 - topY) / (downMs * downMs);
+      const landing = { x: E[0], y: Y1, vx: 0.65 * (E[0] - P0[0]) / JUMP, vy: g * downMs, g, s: 1, ang: 90 };
 
-      run = { stage, off, sun, sunOpacity, FW, raf: 0, fish: { x: P0[0], y: P0[1], ang: 270, s: 1 } };
+      run = { stage, off, sun, sunOpacity, FW, raf: 0, fish: { x: P0[0], y: P0[1], ang: 270, s: 1, vx: 0, vy: 0, g } };
+      let landed = false;
       const t0 = performance.now();
       let splashed = false;
 
       const tick = now => {
         const t = now - t0;
+
+        // The next page is loading: keep falling for a moment, so there is no freeze.
+        if (landed) {
+          const f = run.fish = { ...fall(landing, Math.min(150, t - 860 - JUMP)), ang: landing.ang };
+          placeFish(fish, FW, f.x, f.y, f.ang, f.s);
+          save();
+          run.raf = requestAnimationFrame(tick);
+          return;
+        }
 
         // 1. The orange disk drains down to the water line while the glass draws in.
         const m = sun ? outCubic(seg(t, 40, 620)) : 1;
@@ -197,15 +220,16 @@
           const u = seg(t, 860, 1820);
           fx = jumpX(u);
           const wy = jumpY(u);
-          cam = camOf(wy);
-          fy = wy - cam;
+          const down = Math.max(0, u - top) * JUMP;
+          fy = down ? topY + g * down * down / 2 : wy;
+          cam = wy - fy;
           const dx = (jumpX(Math.min(1, u + 0.01)) - jumpX(Math.max(0, u - 0.01))) / 0.02;
           ang = Math.atan2(-A + 2 * Bq * u, dx) * 180 / Math.PI;
           s = lerp(0.82, 1, outQuad(seg(u, 0, 0.3)));
           if (!splashed) { splashed = true; ring(world, P0[0], P0[1] - 2 * k, S * 0.5, 0, 560, 0.5, 0.3); }
         }
         placeFish(fish, FW, fx, fy, ang, s);
-        run.fish = { x: fx, y: fy, ang, s };
+        run.fish = { x: fx, y: fy, ang, s, vx: 0, vy: Math.max(0, t - 860 - top * JUMP) * g, g };
 
         // 3. Camera: the cover slides up and away while the frame warms to Design's rose.
         const pan = `translateY(${(-cam).toFixed(1)}px)`;
@@ -213,8 +237,8 @@
         world.style.transform = pan;
         body.style.setProperty('--frame', mixRGB(from, DESIGN_FRAME, clamp01(cam / H)));
 
-        if (t >= 1820) finish();
-        else run.raf = requestAnimationFrame(tick);
+        if (t >= 860 + JUMP) { landed = true; landing.ang = ang; run.fish = { ...landing }; finish(true); }
+        run.raf = requestAnimationFrame(tick);
       };
       run.raf = requestAnimationFrame(tick);
     };
@@ -229,7 +253,7 @@
     return;
   }
 
-  /* ---------- Design: the page is already here; the fish keeps falling under it ---------- */
+  /* ---------- Design: the page is already here; the fish keeps falling over it ---------- */
   if (!document.body.classList.contains('page-design')) return;
   let state = null;
   try { state = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (e) {}
@@ -238,22 +262,27 @@
   const W = innerWidth, H = innerHeight;
   const FW = state.w || 110, s0 = state.s || 1;
   const stage = document.createElement('div');
-  stage.className = 'fish-stage fish-stage--under';
+  stage.className = 'fish-stage fish-stage--over';
   stage.setAttribute('aria-hidden', 'true');
   const fish = sprite(FW);
   stage.appendChild(fish);
   document.body.appendChild(stage);
 
-  const x0 = state.x * W, y0 = state.y * H, a0 = state.ang ?? 90;
-  const t0 = performance.now();
+  // Same speed and gravity the cover left off with. The clock starts on the first frame with
+  // the picture ready, so no part of the fall is skipped.
+  const from = { x: state.x * W, y: state.y * H, vx: state.vx || 0, vy: state.vy || 0, g: state.g || 0.0013 };
+  const a0 = state.ang ?? 90;
+  placeFish(fish, FW, from.x, from.y, a0, s0);
+  let t0 = null;
   const tick = now => {
+    if (t0 === null) t0 = now;
     const t = now - t0;
-    const y = y0 + 0.38 * t + 0.00045 * t * t;       // keeps accelerating, down past the work
-    const x = lerp(x0, W * 0.5, outQuad(seg(t, 0, 900)));
+    const { x, y } = fall(from, t);
     const ang = lerp(a0, 92, outQuad(seg(t, 0, 350)));
     placeFish(fish, FW, x, y, ang, s0);
     if (y - FW > H) { stage.remove(); return; }
     requestAnimationFrame(tick);
   };
-  requestAnimationFrame(tick);
+  const go = () => requestAnimationFrame(tick);
+  fish.decode().then(go, go);
 })();
